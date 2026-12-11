@@ -1,11 +1,147 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
+.card__like-button,
+.save-button,
+.save-dialog__button {
+  position: relative;
+  overflow: hidden;         
+  transition: box-shadow 0.3s ease;
+}
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
+.card__like-button:focus,
+.save-button:focus,
+.save-dialog__button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
 
-*/
+.card__like-button::after,
+.save-button::after,
+.save-dialog__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--button-hover-bg);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.card__like-button:hover::after,
+.save-button:hover::after,
+.save-dialog__button:hover::after {
+  transform: translateX(0);
+}
+
+.card__like-button .button__text,
+.save-button .button__text,
+.save-dialog__button .button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-hover-text);
+  mix-blend-mode: difference;
+}
+
+.save-button__icon {
+  position: relative;
+  z-index: 1;
+  color: var(--button-hover-text);
+  mix-blend-mode: difference;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.like-icon .heart {
+  transform-origin: center;
+}
+
+.like-icon .sparks {
+  opacity: 0;
+}
+
+.like-icon .contour {
+  transition: fill 0.1s linear;
+}
+
+.like-icon .main-body {
+  transition: fill 0.3s linear;
+}
+
+.like-icon .core {
+  transition: fill 0.3s linear 0.03s; 
+}
+
+.like-icon:hover .core {
+  transition: fill 0.3s linear;       
+  fill: var(--contour-color);
+}
+
+.like-icon:hover .main-body {
+  transition: fill 0.3s linear 0.05s; 
+  fill: var(--contour-color);
+}
+
+.like-icon:active .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon:active .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .core {
+  transition: fill 0.3s linear;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .main-body {
+  transition: fill 0.3s linear 0.05s;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .contour {
+  transition: fill 0.3s linear 0.06s;
+  fill: var(--animation-fill-color);
+}
+
+.like-icon.is-liked .heart {
+  animation: like-scale 0.3s ease-in 0.1s;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-flash 0.3s ease-in 0.3s;
+}
+
+@keyframes like-scale {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparks-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
